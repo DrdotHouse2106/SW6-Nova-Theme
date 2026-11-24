@@ -16,7 +16,7 @@ Modern, modular and **fast** storefront theme for Shopware 6.6 and 6.7 – optim
 
 ```bash
 cd <shopware-root>/custom/plugins
-git clone https://github.com/DrdotHouse2106/sw6-theme.git NovaTheme
+git clone https://github.com/DrdotHouse2106/SW6-Nova-Theme.git NovaTheme
 cd <shopware-root>
 bin/console plugin:refresh
 bin/console plugin:install --activate NovaTheme

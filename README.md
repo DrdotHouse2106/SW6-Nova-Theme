@@ -19,7 +19,7 @@ Modernes, modulares und **schnelles** Storefront-Theme für Shopware 6.6 und 6.7
 ```bash
 # 1. Plugin in die Shopware-Installation kopieren
 cd <shopware-root>/custom/plugins
-git clone https://github.com/DrdotHouse2106/sw6-theme.git NovaTheme
+git clone https://github.com/DrdotHouse2106/SW6-Nova-Theme.git NovaTheme
 
 # 2. Installieren und aktivieren
 cd <shopware-root>
