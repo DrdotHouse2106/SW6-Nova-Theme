@@ -76,3 +76,18 @@ if (novaCountry) {
             .then(() => window.location.reload());
     }
 }
+
+/*
+ * „Angemeldet bleiben“: Liegt das Merk-Cookie vor, fragt die Seite höchstens einmal
+ * pro Stunde und Tab beim Server nach, ob der Kunde wieder angemeldet werden kann.
+ */
+const novaRemember = document.querySelector('[data-nova-remember-url]');
+if (novaRemember && /(?:^|; )nova-remember-hint=1/.test(document.cookie)) {
+    const last = Number(sessionStorage.getItem('nova-remember-tried') || 0);
+    if (Date.now() - last > 3600000) {
+        sessionStorage.setItem('nova-remember-tried', String(Date.now()));
+        fetch(novaRemember.dataset.novaRememberUrl, { method: 'POST', credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then((r) => (r.ok ? r.json() : {}))
+            .then((d) => d.reload && window.location.reload());
+    }
+}

@@ -45,6 +45,10 @@
         {% endif %}
     {% endblock %}
 
+    {% if config('NovaTheme.config.rememberLogin') %}
+        <span hidden data-nova-remember-url="{{ path('frontend.nova.remember-login') }}"></span>
+    {% endif %}
+
     {% block nova_newsletter_bar_global %}
         {# Nicht in den Checkout-Schritten nach dem Warenkorb #}
         {% set novaRoute = activeRoute|default('') %}

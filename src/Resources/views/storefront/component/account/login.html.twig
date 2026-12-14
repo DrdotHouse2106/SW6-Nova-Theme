@@ -1,0 +1,11 @@
+{% sw_extends '@Storefront/storefront/component/account/login.html.twig' %}
+
+{% block component_account_login_submit %}
+    {% if config('NovaTheme.config.rememberLogin') %}
+        <div class="form-check mb-3 nova-remember-login">
+            <input type="checkbox" class="form-check-input" id="novaRemember{{ cmsPage is defined ? '-cms' : '' }}" name="novaRemember" value="1">
+            <label class="form-check-label" for="novaRemember{{ cmsPage is defined ? '-cms' : '' }}">{{ 'novaTheme.account.rememberLogin'|trans|sw_sanitize }}</label>
+        </div>
+    {% endif %}
+    {{ parent() }}
+{% endblock %}

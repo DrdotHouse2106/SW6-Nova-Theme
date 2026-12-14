@@ -19,7 +19,8 @@
         "account": {
             "deleteTitle": "Konto löschen",
             "deleteText": "Dein Kundenkonto und alle gespeicherten Daten werden dauerhaft entfernt. Bestellungen bleiben aus rechtlichen Gründen erhalten. Das lässt sich nicht rückgängig machen.",
-            "deleteButton": "Konto löschen"
+            "deleteButton": "Konto löschen",
+            "rememberLogin": "Angemeldet bleiben (nicht an fremden Geräten)"
         },
         "checkout": {
             "progress": "Fortschritt der Bestellung",
@@ -30,7 +31,8 @@
         },
         "cookie": {
             "recentlyViewed": "Zuletzt angesehene Produkte",
-            "country": "Gewähltes Lieferland"
+            "country": "Gewähltes Lieferland",
+            "rememberLogin": "Angemeldet bleiben"
         },
         "review": {
             "notice": "Bewertungen werden vor der Veröffentlichung von uns freigegeben. Ob die Bewertenden das Produkt gekauft haben, prüfen wir nicht."

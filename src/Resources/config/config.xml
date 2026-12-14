@@ -161,6 +161,28 @@
     </card>
 
     <card>
+        <title>Customer account</title>
+        <title lang="de-DE">Kundenkonto</title>
+
+        <input-field type="bool">
+            <name>rememberLogin</name>
+            <label>"Stay logged in" option at login</label>
+            <label lang="de-DE">Option „Angemeldet bleiben“ beim Login</label>
+            <defaultValue>false</defaultValue>
+            <helpText lang="de-DE">Kunden können beim Anmelden einen Haken setzen und bleiben dann auf diesem Gerät angemeldet, auch nach dem Schließen des Browsers. Abmelden oder ein neues Passwort beendet das.</helpText>
+        </input-field>
+
+        <input-field type="int">
+            <name>rememberLoginDays</name>
+            <label>Stay logged in for (days)</label>
+            <label lang="de-DE">Angemeldet bleiben für (Tage)</label>
+            <defaultValue>30</defaultValue>
+            <min>1</min>
+            <max>365</max>
+        </input-field>
+    </card>
+
+    <card>
         <title>Privacy</title>
         <title lang="de-DE">Datenschutz</title>
 

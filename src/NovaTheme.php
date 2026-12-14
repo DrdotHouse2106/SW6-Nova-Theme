@@ -38,6 +38,7 @@ class NovaTheme extends Plugin implements ThemeInterface
         }
         $this->gpsrFields()?->uninstall($uninstallContext->getContext());
         $this->vehicleFields()?->uninstall($uninstallContext->getContext());
+        $this->container?->get(\Doctrine\DBAL\Connection::class)->executeStatement('DROP TABLE IF EXISTS `nova_remember_login`');
     }
 
     private function gpsrFields(): ?GpsrCustomFields

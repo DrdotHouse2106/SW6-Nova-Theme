@@ -2,6 +2,7 @@
 - New: **delivery country selector in the header** (card Header, default off). Guests choose the delivery country in the top bar (in the menu on phones); prices, taxes and shipping costs follow it. Only shown if the sales channel has more than one country. Optional link "Show shipping costs". Logged-in customers don't see it, their shipping address applies
 - The chosen country is remembered for a year (cookie `nova-country`, listed as technically required) and restored on later visits without asking
 - The page cache is separated per chosen country
+- New: **"Stay logged in"** option at login (card Customer account, default off, 30 days by default). Random token in the httpOnly cookie `nova-remember`, only its hash is stored (table `nova_remember_login`), rotated on every automatic login; logout deletes it, a password change ends all remembered logins
 
 # 1.16.0
 - New: **fixed add-to-cart bar on phones** (setting, default off): price and add-to-cart button stay at the bottom of the product page while the regular button is out of view; it submits the regular buy form

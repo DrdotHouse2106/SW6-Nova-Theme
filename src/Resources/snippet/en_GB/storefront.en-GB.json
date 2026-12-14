@@ -19,7 +19,8 @@
         "account": {
             "deleteTitle": "Delete account",
             "deleteText": "Your customer account and all stored data will be removed permanently. Orders are kept for legal reasons. This cannot be undone.",
-            "deleteButton": "Delete account"
+            "deleteButton": "Delete account",
+            "rememberLogin": "Stay logged in (not on shared devices)"
         },
         "checkout": {
             "progress": "Order progress",
@@ -30,7 +31,8 @@
         },
         "cookie": {
             "recentlyViewed": "Recently viewed products",
-            "country": "Chosen delivery country"
+            "country": "Chosen delivery country",
+            "rememberLogin": "Stay logged in"
         },
         "review": {
             "notice": "Reviews are approved by us before publication. We do not check whether reviewers have purchased the product."

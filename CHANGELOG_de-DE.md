@@ -1,7 +1,8 @@
 # 1.17.0
 - Neu: **Lieferland-Auswahl im Header** (Karte Header, Standard aus). Gäste wählen oben in der Leiste (am Handy im Menü) das Lieferland; Preise, Steuern und Versandkosten im Shop richten sich danach. Erscheint nur, wenn der Verkaufskanal mehr als ein Land hat; Sprache und Währung zeigt Shopware daneben, sobald es mehrere gibt. Optional ein Link „Versandkosten ansehen“ in der Auswahl. Angemeldete Kunden sehen die Auswahl nicht, bei ihnen gilt das Land der Lieferadresse
 - Das gewählte Lieferland wird ein Jahr gemerkt (Cookie `nova-country`, unter „Technisch erforderlich“ im Cookie-Dialog). Bei einem späteren Besuch ist es wieder eingestellt, ohne Nachfrage und ohne Hinweisfenster
-- Seitencache wird je gewähltem Land getrennt (Shopware berücksichtigt das Land dort sonst nicht)
+- Seitencache wird je gewähltem Land getrennt
+- Neu: **„Angemeldet bleiben“** beim Login (Karte Kundenkonto, Standard aus, Dauer einstellbar, Standard 30 Tage). Mit Haken bleibt der Kunde auf diesem Gerät angemeldet, auch nach dem Schließen des Browsers – unabhängig von Sitzungsdauer und PHP-Aufräumfrist des Servers. Technik: zufälliges Token im Cookie `nova-remember` (httpOnly, unter „Technisch erforderlich“), in der Datenbank (Tabelle `nova_remember_login`) nur sein Hash; wird bei jeder Wiederanmeldung ausgetauscht. Abmelden löscht es, ein neues Passwort beendet alle gemerkten Anmeldungen des Kunden. Gastkonten und gesperrte Kunden werden nicht angemeldet (Shopware berücksichtigt das Land dort sonst nicht)
 
 # 1.16.0
 - Neu: **Feste Kaufleiste am Handy** (Einstellung „Feste Kaufleiste am Handy“, Karte Produktseite, Standard aus). Auf Handy und Tablet bleibt unten eine Leiste mit Preis und „In den Warenkorb“ stehen, solange der normale Knopf nicht im Bild ist. Sie sendet das normale Kaufformular ab, Menge, Upload und Pflichtfelder gelten weiter
