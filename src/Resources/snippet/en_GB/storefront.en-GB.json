@@ -107,6 +107,12 @@
         "customerOrderNumber": {
             "label": "Your order number (optional)",
             "placeholder": "e.g. your internal purchase order number"
+        },
+        "country": {
+            "label": "Delivery country",
+            "trigger": "Choose delivery country, currently %country%",
+            "list": "Delivery countries",
+            "shippingLink": "Show shipping costs"
         }
     },
     "checkout": {

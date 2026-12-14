@@ -1,3 +1,7 @@
+# 1.17.0
+- New: **delivery country selector in the header** (card Header, default off). Guests choose the delivery country in the top bar (in the menu on phones); prices, taxes and shipping costs follow it. Only shown if the sales channel has more than one country. Optional link "Show shipping costs". Logged-in customers don't see it, their shipping address applies
+- The page cache is separated per chosen country
+
 # 1.16.0
 - New: **fixed add-to-cart bar on phones** (setting, default off): price and add-to-cart button stay at the bottom of the product page while the regular button is out of view; it submits the regular buy form
 - New: **search field always visible on phones** (setting, default off) instead of only a magnifier icon

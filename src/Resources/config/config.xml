@@ -103,6 +103,20 @@
             <helpText>e.g. /Kontakt/ (page of this shop), https://… or tel:+496403…</helpText>
             <helpText lang="de-DE">z. B. /Kontakt/ (Seite dieses Shops), https://… oder tel:+496403…</helpText>
         </input-field>
+        <input-field type="bool">
+            <name>countrySwitch</name>
+            <label>Delivery country selector in the header</label>
+            <label lang="de-DE">Lieferland-Auswahl im Header</label>
+            <defaultValue>false</defaultValue>
+            <helpText lang="de-DE">Gäste wählen oben (am Handy im Menü) das Lieferland. Preise, Steuern und Versandkosten richten sich dann danach. Erscheint nur, wenn der Verkaufskanal mehr als ein Land hat. Angemeldete Kunden sehen das Land ihrer Lieferadresse.</helpText>
+        </input-field>
+
+        <input-field type="url">
+            <name>countrySwitchLink</name>
+            <label>Link "Show shipping costs" in the selector</label>
+            <label lang="de-DE">Link „Versandkosten ansehen“ in der Auswahl</label>
+            <helpText lang="de-DE">z. B. die Seite „Zahlung und Versand“. Leer = kein Link.</helpText>
+        </input-field>
     </card>
 
     <card>

@@ -1,3 +1,7 @@
+# 1.17.0
+- Neu: **Lieferland-Auswahl im Header** (Karte Header, Standard aus). Gäste wählen oben in der Leiste (am Handy im Menü) das Lieferland; Preise, Steuern und Versandkosten im Shop richten sich danach. Erscheint nur, wenn der Verkaufskanal mehr als ein Land hat; Sprache und Währung zeigt Shopware daneben, sobald es mehrere gibt. Optional ein Link „Versandkosten ansehen“ in der Auswahl. Angemeldete Kunden sehen die Auswahl nicht, bei ihnen gilt das Land der Lieferadresse
+- Seitencache wird je gewähltem Land getrennt (Shopware berücksichtigt das Land dort sonst nicht)
+
 # 1.16.0
 - Neu: **Feste Kaufleiste am Handy** (Einstellung „Feste Kaufleiste am Handy“, Karte Produktseite, Standard aus). Auf Handy und Tablet bleibt unten eine Leiste mit Preis und „In den Warenkorb“ stehen, solange der normale Knopf nicht im Bild ist. Sie sendet das normale Kaufformular ab, Menge, Upload und Pflichtfelder gelten weiter
 - Neu: **Suchfeld am Handy immer sichtbar** (Einstellung in der Karte Header, Standard aus) statt nur eines Lupen-Symbols. Mit Nova Suche öffnet ein Tippen ins Feld das Suchfenster

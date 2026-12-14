@@ -1,0 +1,6 @@
+{% sw_extends '@Storefront/storefront/layout/navigation/offcanvas/navigation.html.twig' %}
+
+{% block layout_navigation_offcanvas_navigation_action_language %}
+    {% sw_include '@Storefront/storefront/nova/country-widget.html.twig' with {position: 'offcanvas'} %}
+    {{ parent() }}
+{% endblock %}

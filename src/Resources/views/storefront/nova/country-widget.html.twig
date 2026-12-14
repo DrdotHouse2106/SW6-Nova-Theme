@@ -1,0 +1,35 @@
+{# Lieferland-Auswahl (Nova Theme). Nur für Gäste: bei angemeldeten Kunden gilt das Land der Lieferadresse. #}
+{% set novaCountries = header.extensions.novaCountries ?? null %}
+{% if novaCountries and not context.customer %}
+    {% set position = position ?? 'top-bar' %}
+    {% set novaCountry = context.shippingLocation.country %}
+    {% set novaLink = config('NovaTheme.config.countrySwitchLink')|trim %}
+    <div class="top-bar-nav-item nova-country">
+        <form method="post" action="{{ path('frontend.checkout.configure') }}" data-form-add-dynamic-redirect="true">
+            <div class="dropdown">
+                <button class="btn dropdown-toggle top-bar-nav-btn" type="button" id="novaCountryDropdown-{{ position }}"
+                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                        aria-label="{{ 'novaTheme.country.trigger'|trans({'%country%': novaCountry.translated.name})|striptags }}">
+                    {% sw_icon 'truck' style { size: 'xs' } %}
+                    <span class="top-bar-nav-text">{{ 'novaTheme.country.label'|trans|striptags }}: {{ novaCountry.translated.name }}</span>
+                </button>
+                <ul class="top-bar-list dropdown-menu dropdown-menu-end nova-country-list" aria-label="{{ 'novaTheme.country.list'|trans|striptags }}">
+                    {% for country in novaCountries %}
+                        <li class="top-bar-list-item">
+                            <button class="dropdown-item{% if country.id == novaCountry.id %} active{% endif %}" type="submit" name="countryId" value="{{ country.id }}">
+                                {{ country.translated.name }}
+                            </button>
+                        </li>
+                    {% endfor %}
+                    {% if novaLink and novaLink matches '/^(?:https?:|\\/)/i' %}
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{{ novaLink }}">{{ 'novaTheme.country.shippingLink'|trans|striptags }}</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            {% if position == 'offcanvas' %}
+                <input name="redirectParameters[offcanvas]" type="hidden" value="menu">
+            {% endif %}
+        </form>
+    </div>
+{% endif %}

@@ -1,0 +1,69 @@
+<?php declare(strict_types=1);
+
+namespace Nova\NovaTheme\Country;
+
+use Shopware\Core\Framework\Adapter\Cache\Event\HttpCacheCookieEvent;
+use Shopware\Core\Framework\Adapter\Cache\Http\Extension\CacheHashRequiredExtension;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
+use Shopware\Core\Framework\Extensions\ExtensionDispatcher;
+use Shopware\Core\System\Country\SalesChannel\AbstractCountryRoute;
+use Shopware\Core\System\SalesChannel\SalesChannelContext;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
+use Shopware\Storefront\Pagelet\Header\HeaderPageletLoadedEvent;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+
+/**
+ * Lieferland-Auswahl im Header: Länderliste für die Auswahl laden und den Seitencache
+ * je gewähltem Land trennen (Shopware selbst berücksichtigt das Land im Cache nicht).
+ */
+class CountrySwitchSubscriber implements EventSubscriberInterface
+{
+    public function __construct(
+        private readonly AbstractCountryRoute $countryRoute,
+        private readonly SystemConfigService $config,
+    ) {
+    }
+
+    public static function getSubscribedEvents(): array
+    {
+        return [
+            HeaderPageletLoadedEvent::class => 'onHeader',
+            ExtensionDispatcher::post(CacheHashRequiredExtension::NAME) => 'onCacheHashRequired',
+            HttpCacheCookieEvent::class => 'onCacheCookie',
+        ];
+    }
+
+    public function onHeader(HeaderPageletLoadedEvent $event): void
+    {
+        $context = $event->getSalesChannelContext();
+        if (!$this->config->getBool('NovaTheme.config.countrySwitch', $context->getSalesChannelId())) {
+            return;
+        }
+
+        $criteria = (new Criteria())->addSorting(new FieldSorting('position'), new FieldSorting('name'));
+        $countries = $this->countryRoute->load($event->getRequest(), $criteria, $context)->getCountries();
+        if ($countries->count() > 1) {
+            $event->getPagelet()->addExtension('novaCountries', $countries);
+        }
+    }
+
+    public function onCacheHashRequired(CacheHashRequiredExtension $extension): void
+    {
+        if ($this->otherCountry($extension->salesChannelContext)) {
+            $extension->result = true;
+        }
+    }
+
+    public function onCacheCookie(HttpCacheCookieEvent $event): void
+    {
+        if ($this->otherCountry($event->context)) {
+            $event->add('nova-country', $event->context->getShippingLocation()->getCountry()->getId());
+        }
+    }
+
+    private function otherCountry(SalesChannelContext $context): bool
+    {
+        return $context->getShippingLocation()->getCountry()->getId() !== $context->getSalesChannel()->getCountryId();
+    }
+}

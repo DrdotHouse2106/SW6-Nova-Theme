@@ -62,3 +62,9 @@
         display: none !important;
     }
 }
+
+// Lieferland-Auswahl: lange Länderlisten scrollen
+.nova-country-list {
+    max-height: 60vh;
+    overflow-y: auto;
+}

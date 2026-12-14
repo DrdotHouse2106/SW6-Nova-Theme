@@ -38,6 +38,7 @@ Alternativ in der Administration unter **Inhalte → Themes** das „Nova Theme�
 | Funktion | Beschreibung |
 |---|---|
 | **Topbar** | Infotext (optional verlinkt), Telefon, E-Mail und Öffnungszeiten über dem Header |
+| **Lieferland-Auswahl** | Gäste wählen oben (am Handy im Menü) ihr Lieferland; Preise, Steuern und Versandkosten passen sich an, optional Link „Versandkosten ansehen“ |
 | **Kompakter Header** | Sobald der Header aus dem Bild gescrollt ist, erscheint eine schmale Leiste mit Menü, Suche, Merkzettel, Konto und Warenkorb – ohne dass der Inhalt springt. Aussehen wählbar: **schwebend** (abgerundete Leiste mittig, Standard) oder **volle Breite mit Logo**. Optional beim Runterscrollen ausblenden |
 | **Ladebalken** | Schmaler Fortschrittsbalken beim Klick auf interne Links |
 | **Artikelzähler** | „2126 Artikel“ über dem Listing, aktualisiert sich beim Filtern |
@@ -61,7 +62,7 @@ Alternativ in der Administration unter **Inhalte → Themes** das „Nova Theme�
 **Erweiterungen → Meine Erweiterungen → Nova Theme → Konfigurieren** – oben den Verkaufskanal wählen:
 
 - **Topbar** – an/aus, Infotext, Link, Telefon, E-Mail, Öffnungszeiten
-- **Header** – kompakter Header beim Scrollen, Ladebalken, Header-Symbole ausblenden (Suche, Merkzettel, Konto, Warenkorb – für Infoseiten ohne Shop), Header-Button mit Text und Link (z. B. „Termin anfragen“ → `/Kontakt/`)
+- **Header** – Lieferland-Auswahl (an/aus, Link „Versandkosten ansehen“), kompakter Header beim Scrollen, Ladebalken, Header-Symbole ausblenden (Suche, Merkzettel, Konto, Warenkorb – für Infoseiten ohne Shop), Header-Button mit Text und Link (z. B. „Termin anfragen“ → `/Kontakt/`)
 - **Produktlisting** – Artikelanzahl anzeigen
 - **Zuletzt angesehen** – Liste an/aus und auf welchen Seiten (leer = alle außer Checkout und Kundenkonto)
 - **Footer** – Copyright-Hinweis: Shopware-Standard, eigener Text oder ausblenden.

@@ -48,5 +48,18 @@
         </div>
     {% endif %}
 
+    {# Lieferland-Auswahl: in die Shopware-Leiste (Sprache/Währung), sonst in eine eigene #}
+    {% if header.extensions.novaCountries is defined and not context.customer
+        and header.languages.count <= 1 and header.currencies.count <= 1 %}
+        <nav class="top-bar-nav d-flex justify-content-end gap-3" aria-label="{{ 'header.topBarAriaLabel'|trans|striptags }}">
+            {% sw_include '@Storefront/storefront/nova/country-widget.html.twig' %}
+        </nav>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block layout_header_top_bar_language %}
+    {% sw_include '@Storefront/storefront/nova/country-widget.html.twig' %}
     {{ parent() }}
 {% endblock %}
