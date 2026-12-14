@@ -1,3 +1,9 @@
+# 1.17.1
+- Delivery country selector: the list was invisible on desktop (clipped by the top bar) – fixed
+- New: setting "Countries in the selector" (empty = all countries of the sales channel); default country first, the rest alphabetical
+- Truck icon in the top bar uses the text colour
+- Note: release 1.17.0 only contained the country selector; remembering the country, "stay logged in" and phone/preferred day per shipping method arrive with 1.17.1
+
 # 1.17.0
 - New: **delivery country selector in the header** (card Header, default off). Guests choose the delivery country in the top bar (in the menu on phones); prices, taxes and shipping costs follow it. Only shown if the sales channel has more than one country. Optional link "Show shipping costs". Logged-in customers don't see it, their shipping address applies
 - The chosen country is remembered for a year (cookie `nova-country`, listed as technically required) and restored on later visits without asking

@@ -111,6 +111,14 @@
             <helpText lang="de-DE">Gäste wählen oben (am Handy im Menü) das Lieferland. Preise, Steuern und Versandkosten richten sich dann danach. Erscheint nur, wenn der Verkaufskanal mehr als ein Land hat. Angemeldete Kunden sehen das Land ihrer Lieferadresse.</helpText>
         </input-field>
 
+        <component name="sw-entity-multi-id-select">
+            <name>countrySwitchCountries</name>
+            <entity>country</entity>
+            <label>Countries in the selector (empty = all countries of the sales channel)</label>
+            <label lang="de-DE">Länder in der Auswahl (leer = alle Länder des Verkaufskanals)</label>
+            <helpText lang="de-DE">Am besten nur die Länder, in die geliefert wird. Das Standardland steht oben, der Rest alphabetisch.</helpText>
+        </component>
+
         <input-field type="url">
             <name>countrySwitchLink</name>
             <label>Link "Show shipping costs" in the selector</label>

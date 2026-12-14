@@ -9,8 +9,8 @@ use Shopware\Core\Content\Cookie\Struct\CookieEntryCollection;
 use Shopware\Core\Framework\Adapter\Cache\Event\HttpCacheCookieEvent;
 use Shopware\Core\Framework\Adapter\Cache\Http\Extension\CacheHashRequiredExtension;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
 use Shopware\Core\Framework\Extensions\ExtensionDispatcher;
+use Shopware\Core\System\Country\CountryEntity;
 use Shopware\Core\System\Country\SalesChannel\AbstractCountryRoute;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
@@ -46,8 +46,13 @@ class CountrySwitchSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $criteria = (new Criteria())->addSorting(new FieldSorting('position'), new FieldSorting('name'));
+        // Optional nur ausgewählte Länder; Standardland zuerst, Rest alphabetisch
+        $ids = $this->config->get('NovaTheme.config.countrySwitchCountries', $context->getSalesChannelId());
+        $criteria = \is_array($ids) && $ids !== [] ? new Criteria(array_values($ids)) : new Criteria();
         $countries = $this->countryRoute->load($event->getRequest(), $criteria, $context)->getCountries();
+        $default = $context->getSalesChannel()->getCountryId();
+        $countries->sort(static fn (CountryEntity $a, CountryEntity $b): int => [$a->getId() !== $default, (string) $a->getTranslation('name')]
+            <=> [$b->getId() !== $default, (string) $b->getTranslation('name')]);
         if ($countries->count() > 1) {
             $event->getPagelet()->addExtension('novaCountries', $countries);
         }

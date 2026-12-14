@@ -1,3 +1,9 @@
+# 1.17.1
+- Lieferland-Auswahl: Am Desktop war die Länderliste unsichtbar (die farbige Topbar schnitt alles darunter ab) – behoben
+- Neu: Einstellung „Länder in der Auswahl“ (leer = alle Länder des Verkaufskanals). Das Standardland steht oben, der Rest alphabetisch
+- Lkw-Symbol in der Topbar in Schriftfarbe (war auf dunklen Leisten kaum zu sehen)
+- Hinweis: Das Release 1.17.0 enthielt nur die Lieferland-Auswahl. Merken des Lieferlands, „Angemeldet bleiben“ sowie Telefon und Wunschtag je Versandart kommen erst mit 1.17.1 an
+
 # 1.17.0
 - Neu: **Lieferland-Auswahl im Header** (Karte Header, Standard aus). Gäste wählen oben in der Leiste (am Handy im Menü) das Lieferland; Preise, Steuern und Versandkosten im Shop richten sich danach. Erscheint nur, wenn der Verkaufskanal mehr als ein Land hat; Sprache und Währung zeigt Shopware daneben, sobald es mehrere gibt. Optional ein Link „Versandkosten ansehen“ in der Auswahl. Angemeldete Kunden sehen die Auswahl nicht, bei ihnen gilt das Land der Lieferadresse
 - Das gewählte Lieferland wird ein Jahr gemerkt (Cookie `nova-country`, unter „Technisch erforderlich“ im Cookie-Dialog). Bei einem späteren Besuch ist es wieder eingestellt, ohne Nachfrage und ohne Hinweisfenster
