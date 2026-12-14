@@ -2,6 +2,10 @@
 
 namespace Nova\NovaTheme\Country;
 
+use Shopware\Core\Content\Cookie\Event\CookieGroupCollectEvent;
+use Shopware\Core\Content\Cookie\Service\CookieProvider;
+use Shopware\Core\Content\Cookie\Struct\CookieEntry;
+use Shopware\Core\Content\Cookie\Struct\CookieEntryCollection;
 use Shopware\Core\Framework\Adapter\Cache\Event\HttpCacheCookieEvent;
 use Shopware\Core\Framework\Adapter\Cache\Http\Extension\CacheHashRequiredExtension;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
@@ -31,6 +35,7 @@ class CountrySwitchSubscriber implements EventSubscriberInterface
             HeaderPageletLoadedEvent::class => 'onHeader',
             ExtensionDispatcher::post(CacheHashRequiredExtension::NAME) => 'onCacheHashRequired',
             HttpCacheCookieEvent::class => 'onCacheCookie',
+            CookieGroupCollectEvent::class => 'onCookieGroups',
         ];
     }
 
@@ -60,6 +65,23 @@ class CountrySwitchSubscriber implements EventSubscriberInterface
         if ($this->otherCountry($event->context)) {
             $event->add('nova-country', $event->context->getShippingLocation()->getCountry()->getId());
         }
+    }
+
+    /** Cookie „nova-country“ (gemerktes Lieferland) unter „Technisch erforderlich“ aufführen. */
+    public function onCookieGroups(CookieGroupCollectEvent $event): void
+    {
+        $context = $event->getSalesChannelContext();
+        $group = $event->cookieGroupCollection->get(CookieProvider::SNIPPET_NAME_COOKIE_GROUP_REQUIRED);
+        if ($group === null || !$this->config->getBool('NovaTheme.config.countrySwitch', $context->getSalesChannelId())) {
+            return;
+        }
+
+        $entries = $group->getEntries() ?? new CookieEntryCollection();
+        $group->setEntries($entries);
+        $entry = new CookieEntry('nova-country');
+        $entry->name = 'novaTheme.cookie.country';
+        $entry->expiration = 365;
+        $entries->add($entry);
     }
 
     private function otherCountry(SalesChannelContext $context): bool

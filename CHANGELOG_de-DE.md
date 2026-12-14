@@ -1,5 +1,6 @@
 # 1.17.0
 - Neu: **Lieferland-Auswahl im Header** (Karte Header, Standard aus). Gäste wählen oben in der Leiste (am Handy im Menü) das Lieferland; Preise, Steuern und Versandkosten im Shop richten sich danach. Erscheint nur, wenn der Verkaufskanal mehr als ein Land hat; Sprache und Währung zeigt Shopware daneben, sobald es mehrere gibt. Optional ein Link „Versandkosten ansehen“ in der Auswahl. Angemeldete Kunden sehen die Auswahl nicht, bei ihnen gilt das Land der Lieferadresse
+- Das gewählte Lieferland wird ein Jahr gemerkt (Cookie `nova-country`, unter „Technisch erforderlich“ im Cookie-Dialog). Bei einem späteren Besuch ist es wieder eingestellt, ohne Nachfrage und ohne Hinweisfenster
 - Seitencache wird je gewähltem Land getrennt (Shopware berücksichtigt das Land dort sonst nicht)
 
 # 1.16.0

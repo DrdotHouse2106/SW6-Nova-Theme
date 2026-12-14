@@ -49,3 +49,30 @@ document.querySelectorAll('.cms-block[class*="nova-"] .cms-element-text p').forE
         p.remove();
     }
 });
+
+/*
+ * Lieferland merken: Die Wahl wird ein Jahr im Cookie „nova-country“ gespeichert
+ * (vom Kunden selbst gewählte Einstellung, technisch erforderlich). Beginnt später eine
+ * neue Sitzung mit dem Standardland, wird das gemerkte Land einmal still eingestellt.
+ */
+const novaCountry = document.querySelector('[data-nova-country]');
+if (novaCountry) {
+    const form = novaCountry.querySelector('form');
+    form.addEventListener('submit', (e) => {
+        const id = e.submitter && e.submitter.name === 'countryId' ? e.submitter.value : '';
+        if (id) {
+            document.cookie = `nova-country=${id}; max-age=31536000; path=/; SameSite=Lax`;
+        }
+    });
+
+    const saved = (document.cookie.match(/(?:^|; )nova-country=([0-9a-f]{32})/) || [])[1];
+    if (saved && saved !== novaCountry.dataset.novaCountry
+        && form.querySelector(`button[name="countryId"][value="${saved}"]`)
+        && !sessionStorage.getItem('nova-country-tried')) {
+        sessionStorage.setItem('nova-country-tried', '1');
+        const body = new FormData();
+        body.append('countryId', saved);
+        fetch(form.action, { method: 'POST', body, credentials: 'same-origin' })
+            .then(() => window.location.reload());
+    }
+}

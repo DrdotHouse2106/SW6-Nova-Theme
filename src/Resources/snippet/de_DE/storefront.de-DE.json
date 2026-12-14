@@ -29,7 +29,8 @@
             "stepFinish": "Fertig"
         },
         "cookie": {
-            "recentlyViewed": "Zuletzt angesehene Produkte"
+            "recentlyViewed": "Zuletzt angesehene Produkte",
+            "country": "Gewähltes Lieferland"
         },
         "review": {
             "notice": "Bewertungen werden vor der Veröffentlichung von uns freigegeben. Ob die Bewertenden das Produkt gekauft haben, prüfen wir nicht."

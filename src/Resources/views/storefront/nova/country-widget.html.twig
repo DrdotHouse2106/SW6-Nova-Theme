@@ -4,7 +4,7 @@
     {% set position = position ?? 'top-bar' %}
     {% set novaCountry = context.shippingLocation.country %}
     {% set novaLink = config('NovaTheme.config.countrySwitchLink')|trim %}
-    <div class="top-bar-nav-item nova-country">
+    <div class="top-bar-nav-item nova-country" data-nova-country="{{ novaCountry.id }}">
         <form method="post" action="{{ path('frontend.checkout.configure') }}" data-form-add-dynamic-redirect="true">
             <div class="dropdown">
                 <button class="btn dropdown-toggle top-bar-nav-btn" type="button" id="novaCountryDropdown-{{ position }}"
