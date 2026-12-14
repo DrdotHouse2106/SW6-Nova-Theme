@@ -497,6 +497,23 @@
             <defaultValue>false</defaultValue>
         </input-field>
 
+        <component name="sw-entity-multi-id-select">
+            <name>deliveryDetailsMethods</name>
+            <entity>shipping_method</entity>
+            <label>Ask for phone number and preferred day for these shipping methods</label>
+            <label lang="de-DE">Telefonnummer und Wunschtag abfragen bei diesen Versandarten</label>
+            <helpText lang="de-DE">z. B. Kurier oder Spedition. Auf „Prüfen &amp; bestellen“ erscheinen dann zwei Pflichtfelder. Gespeichert als Zusatzfelder nova_delivery_phone und nova_delivery_date an der Bestellung und vorne im Kundenkommentar („Kurier: Telefon …, Wunschtag Mo, 21.12.2026“).</helpText>
+        </component>
+
+        <input-field type="int">
+            <name>deliveryDetailsLeadDays</name>
+            <label>Earliest preferred day: today plus working days</label>
+            <label lang="de-DE">Frühester Wunschtag: heute plus Werktage</label>
+            <defaultValue>2</defaultValue>
+            <min>0</min>
+            <helpText lang="de-DE">Werktage = Montag bis Freitag; Wochenenden sind nicht wählbar, Feiertage werden nicht berücksichtigt.</helpText>
+        </input-field>
+
         <input-field type="bool">
             <name>contactReplyTo</name>
             <label>Contact form mails: "Reply" goes to the customer</label>

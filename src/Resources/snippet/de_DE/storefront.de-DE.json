@@ -116,9 +116,19 @@
             "trigger": "Lieferland wählen, aktuell %country%",
             "list": "Lieferländer",
             "shippingLink": "Versandkosten ansehen"
+        },
+        "delivery": {
+            "title": "Lieferung per %method%",
+            "hint": "Der Fahrer meldet sich vor der Lieferung telefonisch. Den Wunschtag berücksichtigen wir nach Möglichkeit, verbindlich ist er nicht.",
+            "phone": "Telefonnummer für den Fahrer",
+            "date": "Wunschtag der Lieferung",
+            "dateHint": "Montag bis Freitag"
         }
     },
     "checkout": {
         "cartHeaderTaxIncludeVat": "davon MwSt."
+    },
+    "error": {
+        "NOVA_DELIVERY_DATE": "Bitte einen Wunschtag von Montag bis Freitag ab dem frühesten möglichen Tag wählen."
     }
 }

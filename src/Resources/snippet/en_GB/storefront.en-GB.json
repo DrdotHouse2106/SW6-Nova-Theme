@@ -116,9 +116,19 @@
             "trigger": "Choose delivery country, currently %country%",
             "list": "Delivery countries",
             "shippingLink": "Show shipping costs"
+        },
+        "delivery": {
+            "title": "Delivery by %method%",
+            "hint": "The driver will call before delivery. We try to meet the preferred day, but it is not guaranteed.",
+            "phone": "Phone number for the driver",
+            "date": "Preferred delivery day",
+            "dateHint": "Monday to Friday"
         }
     },
     "checkout": {
         "cartHeaderTaxIncludeVat": "of which VAT"
+    },
+    "error": {
+        "NOVA_DELIVERY_DATE": "Please choose a preferred day from Monday to Friday, not earlier than the first possible day."
     }
 }

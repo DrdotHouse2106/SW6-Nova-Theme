@@ -32,3 +32,30 @@
     {% endif %}
     {{ parent() }}
 {% endblock %}
+
+{# Telefon und Wunschtag für ausgewählte Versandarten (Einstellung „Kasse“) #}
+{% block page_checkout_confirm_shipping %}
+    {{ parent() }}
+    {% set novaDelivery = page.extensions.novaDelivery ?? null %}
+    {% if novaDelivery %}
+        <div class="card checkout-card nova-delivery-details mt-3">
+            <div class="card-body">
+                <div class="card-title">{{ 'novaTheme.delivery.title'|trans({'%method%': context.shippingMethod.translated.name})|sw_sanitize }}</div>
+                <p class="text-muted small">{{ 'novaTheme.delivery.hint'|trans|sw_sanitize }}</p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label class="form-label" for="novaDeliveryPhone">{{ 'novaTheme.delivery.phone'|trans|sw_sanitize }}*</label>
+                        <input type="tel" class="form-control" id="novaDeliveryPhone" name="novaDeliveryPhone" form="confirmOrderForm"
+                               required maxlength="25" pattern="\+?[0-9 ()\/.\-]{6,25}" autocomplete="tel" value="{{ novaDelivery.phone }}">
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label" for="novaDeliveryDate">{{ 'novaTheme.delivery.date'|trans|sw_sanitize }}*</label>
+                        <input type="date" class="form-control" id="novaDeliveryDate" name="novaDeliveryDate" form="confirmOrderForm"
+                               required min="{{ novaDelivery.earliest }}" value="{{ novaDelivery.earliest }}">
+                        <div class="form-text">{{ 'novaTheme.delivery.dateHint'|trans|sw_sanitize }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
