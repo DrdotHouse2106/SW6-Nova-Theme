@@ -38,7 +38,8 @@
     {{ parent() }}
     {% set novaDelivery = page.extensions.novaDelivery ?? null %}
     {% if novaDelivery %}
-        <div class="card checkout-card nova-delivery-details mt-3">
+        <div class="col-12 nova-delivery-details mt-3">
+        <div class="card checkout-card">
             <div class="card-body">
                 <div class="card-title">{{ 'novaTheme.delivery.title'|trans({'%method%': context.shippingMethod.translated.name})|sw_sanitize }}</div>
                 <p class="text-muted small">{{ 'novaTheme.delivery.hint'|trans|sw_sanitize }}</p>
@@ -56,6 +57,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     {% endif %}
 {% endblock %}

@@ -1,3 +1,8 @@
+# 1.17.2
+- Theme ließ sich mit 1.17.1 nicht kompilieren (Shopwares SCSS-Compiler kennt die Kurzschreibweise von `border-image` nicht) – behoben. Erst damit wirkt die Korrektur der unsichtbaren Länderliste am Desktop und die Farbe des Lkw-Symbols
+- Länderliste: Umlaute richtig sortiert (Österreich bei O statt am Ende)
+- Kasten „Lieferung per …“ in der Kasse so breit wie die übrigen Kästen
+
 # 1.17.1
 - Lieferland-Auswahl: Am Desktop war die Länderliste unsichtbar (die farbige Topbar schnitt alles darunter ab) – behoben
 - Neu: Einstellung „Länder in der Auswahl“ (leer = alle Länder des Verkaufskanals). Das Standardland steht oben, der Rest alphabetisch

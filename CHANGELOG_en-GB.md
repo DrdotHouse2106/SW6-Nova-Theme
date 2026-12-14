@@ -1,3 +1,8 @@
+# 1.17.2
+- Theme compilation failed with 1.17.1 (Shopware's SCSS compiler does not support the `border-image` shorthand) – fixed
+- Country list: umlauts sorted correctly
+- Delivery details box in the checkout aligned with the other boxes
+
 # 1.17.1
 - Delivery country selector: the list was invisible on desktop (clipped by the top bar) – fixed
 - New: setting "Countries in the selector" (empty = all countries of the sales channel); default country first, the rest alphabetical

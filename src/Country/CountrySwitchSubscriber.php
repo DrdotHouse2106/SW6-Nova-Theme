@@ -51,8 +51,9 @@ class CountrySwitchSubscriber implements EventSubscriberInterface
         $criteria = \is_array($ids) && $ids !== [] ? new Criteria(array_values($ids)) : new Criteria();
         $countries = $this->countryRoute->load($event->getRequest(), $criteria, $context)->getCountries();
         $default = $context->getSalesChannel()->getCountryId();
-        $countries->sort(static fn (CountryEntity $a, CountryEntity $b): int => [$a->getId() !== $default, (string) $a->getTranslation('name')]
-            <=> [$b->getId() !== $default, (string) $b->getTranslation('name')]);
+        $collator = new \Collator('root'); // sortiert Umlaute richtig (Österreich bei O)
+        $countries->sort(static fn (CountryEntity $a, CountryEntity $b): int => ($a->getId() !== $default) <=> ($b->getId() !== $default)
+            ?: (int) $collator->compare((string) $a->getTranslation('name'), (string) $b->getTranslation('name')));
         if ($countries->count() > 1) {
             $event->getPagelet()->addExtension('novaCountries', $countries);
         }

@@ -3,7 +3,9 @@
     background: $nova-topbar-bg;
     color: $nova-topbar-color;
     // Farbe über die volle Breite ohne Abschneiden (sonst wären Aufklappmenüs unsichtbar)
-    border-image: conic-gradient($nova-topbar-bg 0 0) fill 0 / / 0 100vmax;
+    border-image-source: linear-gradient($nova-topbar-bg, $nova-topbar-bg);
+    border-image-slice: 0 fill;
+    border-image-outset: 0 100vmax;
     font-size: 0.875rem;
 
     a {
