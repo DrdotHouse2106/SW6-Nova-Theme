@@ -1,3 +1,6 @@
+# 1.17.3
+- Wunschtag in der Kasse ist nicht mehr vorbelegt, der Kunde muss ihn selbst wählen. Hinweistext deutlicher: Wird am Wunschtag niemand angetroffen, kostet eine erneute Zustellung extra (Snippet `novaTheme.delivery.hint`, änderbar)
+
 # 1.17.2
 - Theme ließ sich mit 1.17.1 nicht kompilieren (Shopwares SCSS-Compiler kennt die Kurzschreibweise von `border-image` nicht) – behoben. Erst damit wirkt die Korrektur der unsichtbaren Länderliste am Desktop und die Farbe des Lkw-Symbols
 - Länderliste: Umlaute richtig sortiert (Österreich bei O statt am Ende)

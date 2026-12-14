@@ -1,3 +1,6 @@
+# 1.17.3
+- Preferred delivery day is no longer prefilled, the customer has to choose it; clearer hint about extra costs if nobody is present
+
 # 1.17.2
 - Theme compilation failed with 1.17.1 (Shopware's SCSS compiler does not support the `border-image` shorthand) – fixed
 - Country list: umlauts sorted correctly

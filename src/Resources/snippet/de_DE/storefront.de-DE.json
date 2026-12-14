@@ -119,10 +119,10 @@
         },
         "delivery": {
             "title": "Lieferung per %method%",
-            "hint": "Der Fahrer meldet sich vor der Lieferung telefonisch. Den Wunschtag berücksichtigen wir nach Möglichkeit, verbindlich ist er nicht.",
+            "hint": "Bitte wählen Sie den Tag, an dem jemand an der Lieferadresse anwesend ist. Der Fahrer meldet sich vorher telefonisch. <strong>Wird an diesem Tag niemand angetroffen, entstehen zusätzliche Kosten für eine erneute Zustellung.</strong>",
             "phone": "Telefonnummer für den Fahrer",
             "date": "Wunschtag der Lieferung",
-            "dateHint": "Montag bis Freitag"
+            "dateHint": "Montag bis Freitag, bitte selbst wählen"
         }
     },
     "checkout": {
