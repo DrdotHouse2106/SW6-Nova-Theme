@@ -107,6 +107,12 @@
             "whatsappTextWithoutName": "Interested in vehicle %number%",
             "metaTitleSold": "%name% – sold"
         },
+        "carrier": {
+            "optOut": "Do not pass my e-mail address and phone number to the carrier. There will be no delivery notice and no tracking by e-mail or text message.",
+            "hintLabel": "Delivery note (optional)",
+            "hintPlaceholder": "e.g. drop-off place, rear building, neighbour no. 5",
+            "hintHelp": "Printed on the delivery note. Please put questions and requests for us in the comment field."
+        },
         "customerOrderNumber": {
             "label": "Your order number (optional)",
             "placeholder": "e.g. your internal purchase order number"

@@ -1,3 +1,8 @@
+# 1.18.0
+- Neu: **Häkchen „E-Mail und Telefon nicht an den Versanddienstleister weitergeben“** in der Kasse (Karte Kasse, Standard aus). Opt-out: standardmäßig nicht gesetzt. Gesetzt → Zusatzfeld `nova_carrier_data_optout = true` an der Bestellung, die Warenwirtschaft lässt E-Mail und Telefon dann vom Versandlabel weg
+- Neu: **Feld „Hinweis für die Zustellung“** in der Kasse (Karte Kasse, Standard aus), z. B. Abstellort, höchstens 200 Zeichen. Gespeichert als Zusatzfeld `nova_delivery_hint` (für den Lieferschein), nicht im Kundenkommentar – der bleibt für Nachrichten an den Shop
+- Beides erscheint unter dem Kundenkommentar, das Kommentarfeld muss in den Warenkorb-Einstellungen an sein
+
 # 1.17.3
 - Wunschtag in der Kasse ist nicht mehr vorbelegt, der Kunde muss ihn selbst wählen. Hinweistext deutlicher: Wird am Wunschtag niemand angetroffen, kostet eine erneute Zustellung extra (Snippet `novaTheme.delivery.hint`, änderbar)
 

@@ -31,6 +31,19 @@
         </div>
     {% endif %}
     {{ parent() }}
+    {% if config('NovaTheme.config.deliveryHint') %}
+        <div class="nova-delivery-hint mt-3">
+            <label class="form-label" for="novaDeliveryHint">{{ 'novaTheme.carrier.hintLabel'|trans|sw_sanitize }}</label>
+            <textarea class="form-control" id="novaDeliveryHint" name="novaDeliveryHint" rows="2" maxlength="200" form="confirmOrderForm" placeholder="{{ 'novaTheme.carrier.hintPlaceholder'|trans|striptags }}"></textarea>
+            <div class="form-text">{{ 'novaTheme.carrier.hintHelp'|trans|sw_sanitize }}</div>
+        </div>
+    {% endif %}
+    {% if config('NovaTheme.config.carrierDataOptOut') %}
+        <div class="form-check nova-carrier-optout mt-3">
+            <input type="checkbox" class="form-check-input" id="novaCarrierDataOptOut" name="novaCarrierDataOptOut" value="1" form="confirmOrderForm">
+            <label for="novaCarrierDataOptOut" class="form-check-label">{{ 'novaTheme.carrier.optOut'|trans|sw_sanitize }}</label>
+        </div>
+    {% endif %}
 {% endblock %}
 
 {# Telefon und Wunschtag für ausgewählte Versandarten (Einstellung „Kasse“) #}

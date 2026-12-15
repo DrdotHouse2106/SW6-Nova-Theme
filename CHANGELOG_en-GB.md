@@ -1,3 +1,8 @@
+# 1.18.0
+- New: checkout checkbox **"Do not pass e-mail and phone to the carrier"** (card Checkout, default off; opt-out, unchecked by default). Ticked → custom field `nova_carrier_data_optout = true` on the order
+- New: checkout field **"Delivery note"** (card Checkout, default off), max. 200 characters, stored as custom field `nova_delivery_hint`, not in the customer comment
+- Both are shown below the customer comment, which must be enabled in the cart settings
+
 # 1.17.3
 - Preferred delivery day is no longer prefilled, the customer has to choose it; clearer hint about extra costs if nobody is present
 

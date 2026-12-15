@@ -516,3 +516,12 @@ Konfiguration → Karte „Kasse“ → „Feld ‚Ihre Bestellnummer‘ in der 
 
 - als Zusatzfeld `nova_customer_order_number` an der Bestellung – in Mail-Vorlagen z. B. `{% if order.customFields.nova_customer_order_number %}Ihre Bestellnummer: {{ order.customFields.nova_customer_order_number }}{% endif %}`,
 - und vorne im Kundenkommentar („Ihre Bestellnummer: …“), damit er auch in angebundenen Warenwirtschaften und auf Lieferscheinen ankommt.
+
+## Kasse: Versanddaten-Opt-out und Hinweis für die Zustellung (ab 1.18.0)
+
+Konfiguration → Karte „Kasse“, beide Standard aus, je Verkaufskanal. Erscheinen unter dem Kundenkommentar (Kommentarfeld muss unter *Einstellungen → Warenkorb* an sein).
+
+- **Häkchen „E-Mail und Telefon nicht an den Versanddienstleister weitergeben“** (Opt-out, standardmäßig nicht gesetzt). Gesetzt → Zusatzfeld `nova_carrier_data_optout = true` an der Bestellung. Die Warenwirtschaft muss E-Mail und Telefon dann vom Versandlabel weglassen.
+- **Feld „Hinweis für die Zustellung“** (max. 200 Zeichen, ohne HTML) → Zusatzfeld `nova_delivery_hint`. Gedacht für den Lieferschein (Abstellort, Klingel). Der Kundenkommentar bleibt für Nachrichten an den Shop, so lassen sich beide in der Warenwirtschaft unterschiedlich behandeln.
+
+Beide Werte stehen nur in den Zusatzfeldern, nicht im Kundenkommentar. Eine Warenwirtschaft, die keine Zusatzfelder liest, sieht sie nicht.

@@ -505,6 +505,24 @@
             <defaultValue>false</defaultValue>
         </input-field>
 
+        <input-field type="bool">
+            <name>carrierDataOptOut</name>
+            <label>Checkbox "Do not pass e-mail and phone to the carrier"</label>
+            <label lang="de-DE">Häkchen „E-Mail und Telefon nicht an den Versanddienstleister weitergeben“</label>
+            <helpText>Opt-out checkbox at checkout, unchecked by default. If ticked, the order gets the custom field nova_carrier_data_optout = true; the ERP must then leave e-mail and phone off the shipping label. Shown below the customer comment (must be enabled in the cart settings).</helpText>
+            <helpText lang="de-DE">Opt-out-Häkchen in der Kasse, standardmäßig nicht gesetzt. Setzt der Kunde es, bekommt die Bestellung das Zusatzfeld nova_carrier_data_optout = true; die Warenwirtschaft muss E-Mail und Telefon dann vom Versandlabel weglassen. Erscheint unter dem Kundenkommentar (muss in den Warenkorb-Einstellungen an sein).</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>deliveryHint</name>
+            <label>Field "Delivery note" at checkout</label>
+            <label lang="de-DE">Feld „Hinweis für die Zustellung“ in der Kasse</label>
+            <helpText>Optional field for the delivery note (e.g. drop-off place), max. 200 characters (customer comment must be enabled in the cart settings). Stored as custom field nova_delivery_hint, not in the customer comment, so the comment stays for messages to the shop.</helpText>
+            <helpText lang="de-DE">Optionales Feld für den Lieferschein (z. B. Abstellort), höchstens 200 Zeichen (Kommentarfeld muss in den Warenkorb-Einstellungen an sein). Gespeichert als Zusatzfeld nova_delivery_hint, nicht im Kundenkommentar – der bleibt für Nachrichten an den Shop.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
         <component name="sw-entity-multi-id-select">
             <name>deliveryDetailsMethods</name>
             <entity>shipping_method</entity>

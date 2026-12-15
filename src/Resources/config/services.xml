@@ -47,6 +47,12 @@
             <tag name="kernel.event_subscriber"/>
         </service>
 
+        <service id="Nova\NovaTheme\Checkout\CarrierOptionsSubscriber">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="request_stack"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
         <service id="Nova\NovaTheme\Checkout\CustomerOrderNumberSubscriber">
             <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
             <argument type="service" id="request_stack"/>

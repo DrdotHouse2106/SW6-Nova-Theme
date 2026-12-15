@@ -107,6 +107,12 @@
             "whatsappTextWithoutName": "Interesse an Fahrzeug %number%",
             "metaTitleSold": "%name% – verkauft"
         },
+        "carrier": {
+            "optOut": "Meine E-Mail-Adresse und Telefonnummer nicht an den Versanddienstleister weitergeben. Dann gibt es keine Zustellankündigung und keine Sendungsverfolgung per E-Mail oder SMS.",
+            "hintLabel": "Hinweis für die Zustellung (optional)",
+            "hintPlaceholder": "z. B. Abstellort, Hinterhaus, bei Nachbar Nr. 5",
+            "hintHelp": "Wird auf den Lieferschein gedruckt. Fragen und Wünsche an uns bitte ins Kommentarfeld."
+        },
         "customerOrderNumber": {
             "label": "Ihre Bestellnummer (optional)",
             "placeholder": "z. B. Ihre interne Bestell- oder Auftragsnummer"
