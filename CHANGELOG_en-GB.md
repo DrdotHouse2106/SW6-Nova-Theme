@@ -1,3 +1,6 @@
+# 1.19.2
+- "Countries in the selector" also accepts ISO codes as text
+
 # 1.19.1
 - Delivery country button no longer wraps
 

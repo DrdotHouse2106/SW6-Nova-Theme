@@ -9,6 +9,7 @@ use Shopware\Core\Content\Cookie\Struct\CookieEntryCollection;
 use Shopware\Core\Framework\Adapter\Cache\Event\HttpCacheCookieEvent;
 use Shopware\Core\Framework\Adapter\Cache\Http\Extension\CacheHashRequiredExtension;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsAnyFilter;
 use Shopware\Core\Framework\Extensions\ExtensionDispatcher;
 use Shopware\Core\System\Country\CountryEntity;
 use Shopware\Core\System\Country\SalesChannel\AbstractCountryRoute;
@@ -48,7 +49,13 @@ class CountrySwitchSubscriber implements EventSubscriberInterface
 
         // Optional nur ausgewählte Länder; Standardland zuerst, Rest alphabetisch
         $ids = $this->config->get('NovaTheme.config.countrySwitchCountries', $context->getSalesChannelId());
-        $criteria = \is_array($ids) && $ids !== [] ? new Criteria(array_values($ids)) : new Criteria();
+        $criteria = new Criteria();
+        if (\is_array($ids) && $ids !== []) {
+            $criteria->setIds(array_values($ids));
+        } elseif (\is_string($ids) && trim($ids) !== '') {
+            // auch Länderkürzel als Text („DE, AT, CH“), z. B. per Skript gesetzt
+            $criteria->addFilter(new EqualsAnyFilter('iso', array_map('trim', explode(',', strtoupper($ids)))));
+        }
         $countries = $this->countryRoute->load($event->getRequest(), $criteria, $context)->getCountries();
         $default = $context->getSalesChannel()->getCountryId();
         $collator = new \Collator('root'); // sortiert Umlaute richtig (Österreich bei O)

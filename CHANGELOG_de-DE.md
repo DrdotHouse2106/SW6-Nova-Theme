@@ -1,3 +1,6 @@
+# 1.19.2
+- „Länder in der Auswahl“ versteht auch Länderkürzel als Text (z. B. „DE, AT, CH“). Bisher zeigte ein so gesetzter Wert stillschweigend alle Länder
+
 # 1.19.1
 - Lieferland-Knopf bricht nicht mehr um („ändern“ rutschte bei voller Topbar in eine zweite Zeile)
 
