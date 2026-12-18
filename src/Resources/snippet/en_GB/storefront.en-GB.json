@@ -118,10 +118,12 @@
             "placeholder": "e.g. your internal purchase order number"
         },
         "country": {
-            "label": "Delivery country",
+            "label": "Delivery to",
             "trigger": "Choose delivery country, currently %country%",
             "list": "Delivery countries",
-            "shippingLink": "Show shipping costs"
+            "shippingLink": "Show shipping costs",
+            "change": "change",
+            "title": "Where should we deliver?"
         },
         "delivery": {
             "title": "Delivery by %method%",

@@ -118,10 +118,12 @@
             "placeholder": "z. B. Ihre interne Bestell- oder Auftragsnummer"
         },
         "country": {
-            "label": "Lieferland",
+            "label": "Lieferung nach",
             "trigger": "Lieferland wählen, aktuell %country%",
             "list": "Lieferländer",
-            "shippingLink": "Versandkosten ansehen"
+            "shippingLink": "Versandkosten ansehen",
+            "change": "ändern",
+            "title": "Wohin soll geliefert werden?"
         },
         "delivery": {
             "title": "Lieferung per %method%",

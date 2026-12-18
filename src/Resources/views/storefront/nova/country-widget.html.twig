@@ -7,16 +7,19 @@
     <div class="top-bar-nav-item nova-country" data-nova-country="{{ novaCountry.id }}">
         <form method="post" action="{{ path('frontend.checkout.configure') }}" data-form-add-dynamic-redirect="true">
             <div class="dropdown">
-                <button class="btn dropdown-toggle top-bar-nav-btn" type="button" id="novaCountryDropdown-{{ position }}"
+                <button class="btn top-bar-nav-btn nova-country-btn" type="button" id="novaCountryDropdown-{{ position }}"
                         data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
                         aria-label="{{ 'novaTheme.country.trigger'|trans({'%country%': novaCountry.translated.name})|striptags }}">
                     {% sw_icon 'truck' style { size: 'xs' } %}
-                    <span class="top-bar-nav-text">{{ 'novaTheme.country.label'|trans|striptags }}: {{ novaCountry.translated.name }}</span>
+                    <span class="top-bar-nav-text">{{ 'novaTheme.country.label'|trans|striptags }}
+                        <span class="nova-country-iso" aria-hidden="true">{{ novaCountry.iso }}</span>
+                        {{ novaCountry.translated.name }} · <span class="nova-country-change">{{ 'novaTheme.country.change'|trans|striptags }}</span></span>
                 </button>
                 <ul class="top-bar-list dropdown-menu dropdown-menu-end nova-country-list" aria-label="{{ 'novaTheme.country.list'|trans|striptags }}">
+                    <li><h6 class="dropdown-header">{{ 'novaTheme.country.title'|trans|striptags }}</h6></li>
                     {% for country in novaCountries %}
                         <li class="top-bar-list-item">
-                            <button class="dropdown-item{% if country.id == novaCountry.id %} active{% endif %}" type="submit" name="countryId" value="{{ country.id }}">
+                            <button class="dropdown-item{% if country.id == novaCountry.id %} active{% endif %}"{% if country.id == novaCountry.id %} aria-current="true"{% endif %} type="submit" name="countryId" value="{{ country.id }}">
                                 {{ country.translated.name }}
                             </button>
                         </li>

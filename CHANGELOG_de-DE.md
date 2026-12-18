@@ -1,3 +1,8 @@
+# 1.19.0
+- Lieferland-Auswahl als erkennbarer Knopf (vorher reiner Text, wurde nicht als änderbar wahrgenommen): umrandet, „Lieferung nach [DE] Deutschland · ändern“, am Handy im Menü gleich
+- Aufgeklappte Liste mit Überschrift „Wohin soll geliefert werden?“, das gewählte Land fett mit Häkchen (die Standard-Hervorhebung war je nach Theme-Farbe kaum zu sehen)
+- Texte änderbar: `novaTheme.country.label`, `.change`, `.title`
+
 # 1.18.1
 - Wunschtag: Shopwares Formular-Speicher trug einen Wunschtag aus einem früheren Besuch ein – das Feld bleibt jetzt immer leer. Samstag und Sonntag werden schon bei der Auswahl abgelehnt („Bitte einen Tag von Montag bis Freitag wählen.“); die Prüfung auf dem Server bleibt zusätzlich
 

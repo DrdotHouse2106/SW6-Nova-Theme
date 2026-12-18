@@ -1,3 +1,6 @@
+# 1.19.0
+- Delivery country selector as a recognisable button ("Delivery to [DE] Germany · change"), list with heading, selected country bold with check mark
+
 # 1.18.1
 - Preferred day: no longer prefilled from Shopware's form storage; weekends are rejected right when chosen (server check stays)
 
