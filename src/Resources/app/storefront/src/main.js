@@ -110,3 +110,39 @@ if (novaDate) {
         novaDate.reportValidity();
     });
 }
+
+/*
+ * Lieferland: „Weitere Länder anzeigen“ klappt die übrigen Länder samt Suchfeld auf.
+ * Über das Dokument verdrahtet, weil Shopware das Handy-Menü beim Öffnen als Kopie einfügt.
+ */
+const novaNorm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const novaItems = (list) => [...list.querySelectorAll('li.top-bar-list-item')];
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.nova-country-more');
+    if (!btn) {
+        return;
+    }
+    const list = btn.closest('ul');
+    list.querySelectorAll('.nova-country-extra').forEach((li) => li.classList.remove('d-none'));
+    btn.parentElement.classList.add('d-none');
+    list.querySelector('.nova-country-search')?.focus();
+});
+// Suche ohne Rücksicht auf Groß-/Kleinschreibung und Akzente („oster“ findet „Österreich“)
+document.addEventListener('input', (e) => {
+    if (!e.target.matches('.nova-country-search')) {
+        return;
+    }
+    const q = novaNorm(e.target.value);
+    novaItems(e.target.closest('ul')).forEach((li) => li.classList.toggle('d-none', q !== '' && !novaNorm(li.textContent).includes(q)));
+});
+// Enter wählt das Land nur bei genau einem Treffer – sonst würde das Formular mit dem ersten Land abgeschickt
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !e.target.matches('.nova-country-search')) {
+        return;
+    }
+    e.preventDefault();
+    const hits = novaItems(e.target.closest('ul')).filter((li) => !li.classList.contains('d-none'));
+    if (hits.length === 1) {
+        hits[0].querySelector('button').click();
+    }
+});

@@ -123,7 +123,9 @@
             "list": "Delivery countries",
             "shippingLink": "Show shipping costs",
             "change": "change",
-            "title": "Where should we deliver?"
+            "title": "Where should we deliver?",
+            "more": "Show more countries (%count%)",
+            "search": "Search country …"
         },
         "delivery": {
             "title": "Delivery by %method%",

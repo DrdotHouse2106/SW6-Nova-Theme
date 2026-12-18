@@ -114,10 +114,18 @@
         <component name="sw-entity-multi-id-select">
             <name>countrySwitchCountries</name>
             <entity>country</entity>
-            <label>Countries in the selector (empty = all countries of the sales channel)</label>
-            <label lang="de-DE">Länder in der Auswahl (leer = alle Länder des Verkaufskanals)</label>
-            <helpText lang="de-DE">Am besten nur die Länder, in die geliefert wird. Das Standardland steht oben, der Rest alphabetisch.</helpText>
+            <label>Recommended countries (shown first)</label>
+            <label lang="de-DE">Empfohlene Länder (oben in der Auswahl)</label>
+            <helpText lang="de-DE">Diese Länder stehen oben, das Standardland zuerst. Alle übrigen Länder erscheinen nach Klick auf „Weitere Länder anzeigen“ mit Suchfeld (mit Nova Versandkosten nur die dort freigeschalteten). Leer = alle Länder direkt.</helpText>
         </component>
+
+        <input-field type="bool">
+            <name>countrySwitchMore</name>
+            <label>Offer "More countries"</label>
+            <label lang="de-DE">„Weitere Länder anzeigen“ anbieten</label>
+            <defaultValue>true</defaultValue>
+            <helpText lang="de-DE">Aus = nur die empfohlenen Länder (z. B. wenn nur in diese geliefert wird).</helpText>
+        </input-field>
 
         <input-field type="url">
             <name>countrySwitchLink</name>

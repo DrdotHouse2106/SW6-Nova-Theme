@@ -1,3 +1,9 @@
+# 1.20.0
+- Lieferland-Auswahl: oben die **empfohlenen Länder** (Einstellung „Empfohlene Länder“, Standardland zuerst), darunter **„Weitere Länder anzeigen (N)“**. Ein Klick zeigt alle übrigen Länder mit Suchfeld (ohne Rücksicht auf Akzente, „oster“ findet „Österreich“; Enter wählt bei genau einem Treffer). Mit Nova Versandkosten nur die dort freigeschalteten Länder (plus Heimatland)
+- Ein gewähltes Land, das nicht unter den Empfehlungen ist, steht trotzdem oben
+- Neue Einstellung „„Weitere Länder anzeigen“ anbieten“ (Standard an); aus = nur die empfohlenen Länder
+- Funktioniert auch im Handy-Menü (Shopware fügt es als Kopie ein)
+
 # 1.19.2
 - „Länder in der Auswahl“ versteht auch Länderkürzel als Text (z. B. „DE, AT, CH“). Bisher zeigte ein so gesetzter Wert stillschweigend alle Länder
 

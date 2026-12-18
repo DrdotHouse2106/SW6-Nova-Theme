@@ -40,7 +40,7 @@ Alternativ in der Administration unter **Inhalte → Themes** das „Nova Theme�
 | **Topbar** | Infotext (optional verlinkt), Telefon, E-Mail und Öffnungszeiten über dem Header |
 | **Telefon und Wunschtag** | Bei ausgewählten Versandarten (Kurier, Spedition) Pflichtfelder in der Kasse, landen im Kundenkommentar |
 | **Angemeldet bleiben** | Haken beim Login, Kunde bleibt auf dem Gerät angemeldet (Standard 30 Tage), auch nach dem Schließen des Browsers |
-| **Lieferland-Auswahl** | Gäste wählen oben (am Handy im Menü) ihr Lieferland; Preise, Steuern und Versandkosten passen sich an, optional Link „Versandkosten ansehen“ |
+| **Lieferland-Auswahl** | Gäste wählen oben (am Handy im Menü) ihr Lieferland – empfohlene Länder zuerst, alle weiteren über „Weitere Länder anzeigen“ mit Suche; Preise, Steuern und Versandkosten passen sich an, optional Link „Versandkosten ansehen“ |
 | **Kompakter Header** | Sobald der Header aus dem Bild gescrollt ist, erscheint eine schmale Leiste mit Menü, Suche, Merkzettel, Konto und Warenkorb – ohne dass der Inhalt springt. Aussehen wählbar: **schwebend** (abgerundete Leiste mittig, Standard) oder **volle Breite mit Logo**. Optional beim Runterscrollen ausblenden |
 | **Ladebalken** | Schmaler Fortschrittsbalken beim Klick auf interne Links |
 | **Artikelzähler** | „2126 Artikel“ über dem Listing, aktualisiert sich beim Filtern |

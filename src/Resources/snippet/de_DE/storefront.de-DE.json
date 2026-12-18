@@ -123,7 +123,9 @@
             "list": "Lieferländer",
             "shippingLink": "Versandkosten ansehen",
             "change": "ändern",
-            "title": "Wohin soll geliefert werden?"
+            "title": "Wohin soll geliefert werden?",
+            "more": "Weitere Länder anzeigen (%count%)",
+            "search": "Land suchen …"
         },
         "delivery": {
             "title": "Lieferung per %method%",

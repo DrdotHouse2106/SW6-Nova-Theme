@@ -8,7 +8,7 @@
         <form method="post" action="{{ path('frontend.checkout.configure') }}" data-form-add-dynamic-redirect="true">
             <div class="dropdown">
                 <button class="btn top-bar-nav-btn nova-country-btn" type="button" id="novaCountryDropdown-{{ position }}"
-                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                        data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false"
                         aria-label="{{ 'novaTheme.country.trigger'|trans({'%country%': novaCountry.translated.name})|striptags }}">
                     {% sw_icon 'truck' style { size: 'xs' } %}
                     <span class="top-bar-nav-text">{{ 'novaTheme.country.label'|trans|striptags }}
@@ -24,6 +24,16 @@
                             </button>
                         </li>
                     {% endfor %}
+                    {% set novaMore = header.extensions.novaCountriesMore ?? [] %}
+                    {% if novaMore|length %}
+                        <li class="nova-country-more-toggle"><button type="button" class="dropdown-item nova-country-more">{{ 'novaTheme.country.more'|trans({'%count%': novaMore|length})|striptags }}</button></li>
+                        <li class="nova-country-extra d-none px-3 py-1"><input type="search" class="form-control form-control-sm nova-country-search" placeholder="{{ 'novaTheme.country.search'|trans|striptags }}" aria-label="{{ 'novaTheme.country.search'|trans|striptags }}"></li>
+                        {% for country in novaMore %}
+                            <li class="top-bar-list-item nova-country-extra d-none">
+                                <button class="dropdown-item" type="submit" name="countryId" value="{{ country.id }}">{{ country.translated.name }}</button>
+                            </li>
+                        {% endfor %}
+                    {% endif %}
                     {% if novaLink and novaLink matches '/^(?:https?:|\\/)/i' %}
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="{{ novaLink }}">{{ 'novaTheme.country.shippingLink'|trans|striptags }}</a></li>
