@@ -1,3 +1,6 @@
+# 1.19.1
+- Lieferland-Knopf bricht nicht mehr um („ändern“ rutschte bei voller Topbar in eine zweite Zeile)
+
 # 1.19.0
 - Lieferland-Auswahl als erkennbarer Knopf (vorher reiner Text, wurde nicht als änderbar wahrgenommen): umrandet, „Lieferung nach [DE] Deutschland · ändern“, am Handy im Menü gleich
 - Aufgeklappte Liste mit Überschrift „Wohin soll geliefert werden?“, das gewählte Land fett mit Häkchen (die Standard-Hervorhebung war je nach Theme-Farbe kaum zu sehen)

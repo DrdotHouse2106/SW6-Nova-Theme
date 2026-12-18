@@ -1,3 +1,6 @@
+# 1.19.1
+- Delivery country button no longer wraps
+
 # 1.19.0
 - Delivery country selector as a recognisable button ("Delivery to [DE] Germany · change"), list with heading, selected country bold with check mark
 
