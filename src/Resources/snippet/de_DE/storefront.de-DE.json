@@ -128,7 +128,8 @@
             "hint": "Bitte wählen Sie den Tag, an dem jemand an der Lieferadresse anwesend ist. Der Fahrer meldet sich vorher telefonisch. <strong>Wird an diesem Tag niemand angetroffen, entstehen zusätzliche Kosten für eine erneute Zustellung.</strong>",
             "phone": "Telefonnummer für den Fahrer",
             "date": "Wunschtag der Lieferung",
-            "dateHint": "Montag bis Freitag, bitte selbst wählen"
+            "dateHint": "Montag bis Freitag, bitte selbst wählen",
+            "weekend": "Bitte einen Tag von Montag bis Freitag wählen."
         }
     },
     "checkout": {

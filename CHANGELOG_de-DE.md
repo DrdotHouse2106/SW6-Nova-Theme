@@ -1,3 +1,6 @@
+# 1.18.1
+- Wunschtag: Shopwares Formular-Speicher trug einen Wunschtag aus einem früheren Besuch ein – das Feld bleibt jetzt immer leer. Samstag und Sonntag werden schon bei der Auswahl abgelehnt („Bitte einen Tag von Montag bis Freitag wählen.“); die Prüfung auf dem Server bleibt zusätzlich
+
 # 1.18.0
 - Neu: **Häkchen „E-Mail und Telefon nicht an den Versanddienstleister weitergeben“** in der Kasse (Karte Kasse, Standard aus). Opt-out: standardmäßig nicht gesetzt. Gesetzt → Zusatzfeld `nova_carrier_data_optout = true` an der Bestellung, die Warenwirtschaft lässt E-Mail und Telefon dann vom Versandlabel weg
 - Neu: **Feld „Hinweis für die Zustellung“** in der Kasse (Karte Kasse, Standard aus), z. B. Abstellort, höchstens 200 Zeichen. Gespeichert als Zusatzfeld `nova_delivery_hint` (für den Lieferschein), nicht im Kundenkommentar – der bleibt für Nachrichten an den Shop

@@ -91,3 +91,22 @@ if (novaRemember && /(?:^|; )nova-remember-hint=1/.test(document.cookie)) {
             .then((d) => d.reload && window.location.reload());
     }
 }
+
+/*
+ * Wunschtag (Kurier o. Ä.): nie vorbelegen und nur Montag bis Freitag zulassen.
+ * Shopwares Formular-Speicher (localStorage) würde sonst einen Wunschtag aus einem früheren Besuch eintragen.
+ */
+const novaDate = document.getElementById('novaDeliveryDate');
+if (novaDate) {
+    const clear = () => {
+        Object.keys(localStorage).filter((k) => k.endsWith('novaDeliveryDate')).forEach((k) => localStorage.removeItem(k));
+        novaDate.value = '';
+    };
+    clear();
+    window.addEventListener('load', clear);
+    novaDate.addEventListener('change', () => {
+        const day = novaDate.valueAsDate ? novaDate.valueAsDate.getUTCDay() : 1;
+        novaDate.setCustomValidity(day === 0 || day === 6 ? (novaDate.dataset.weekendMessage || 'Mo–Fr') : '');
+        novaDate.reportValidity();
+    });
+}

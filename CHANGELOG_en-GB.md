@@ -1,3 +1,6 @@
+# 1.18.1
+- Preferred day: no longer prefilled from Shopware's form storage; weekends are rejected right when chosen (server check stays)
+
 # 1.18.0
 - New: checkout checkbox **"Do not pass e-mail and phone to the carrier"** (card Checkout, default off; opt-out, unchecked by default). Ticked → custom field `nova_carrier_data_optout = true` on the order
 - New: checkout field **"Delivery note"** (card Checkout, default off), max. 200 characters, stored as custom field `nova_delivery_hint`, not in the customer comment

@@ -65,7 +65,8 @@
                     <div class="col-sm-6">
                         <label class="form-label" for="novaDeliveryDate">{{ 'novaTheme.delivery.date'|trans|sw_sanitize }}*</label>
                         <input type="date" class="form-control" id="novaDeliveryDate" name="novaDeliveryDate" form="confirmOrderForm"
-                               required min="{{ novaDelivery.earliest }}">
+                               required min="{{ novaDelivery.earliest }}" autocomplete="off"
+                               data-weekend-message="{{ 'novaTheme.delivery.weekend'|trans|striptags }}">
                         <div class="form-text">{{ 'novaTheme.delivery.dateHint'|trans|sw_sanitize }}</div>
                     </div>
                 </div>

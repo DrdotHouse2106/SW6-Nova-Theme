@@ -128,7 +128,8 @@
             "hint": "Please choose a day on which someone is present at the delivery address. The driver will call beforehand. <strong>If nobody is present on that day, a second delivery will cost extra.</strong>",
             "phone": "Phone number for the driver",
             "date": "Preferred delivery day",
-            "dateHint": "Monday to Friday, please choose"
+            "dateHint": "Monday to Friday, please choose",
+            "weekend": "Please choose a day from Monday to Friday."
         }
     },
     "checkout": {
