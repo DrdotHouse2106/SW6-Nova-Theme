@@ -94,6 +94,11 @@
     line-height: 1.4;
     white-space: nowrap;
 
+    // Shopware schiebt Symbole im Fließtext nach unten, hier zentriert Flexbox
+    .icon > svg {
+        top: 0;
+    }
+
     .nova-country-iso {
         display: inline-block;
         padding: 0.0625rem 0.25rem;

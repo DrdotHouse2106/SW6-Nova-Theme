@@ -1,3 +1,6 @@
+# 1.20.1
+- Delivery country button: truck icon is now vertically centred next to the text
+
 # 1.20.0
 - Country selector: recommended countries first, the rest behind "Show more countries (N)" with a search field (accent-insensitive, Enter picks a single match); with Nova Shipping Costs only its allowed countries
 

@@ -1,3 +1,6 @@
+# 1.20.1
+- Lieferland-Knopf: Lkw-Symbol sitzt jetzt mittig neben dem Text
+
 # 1.20.0
 - Lieferland-Auswahl: oben die **empfohlenen Länder** (Einstellung „Empfohlene Länder“, Standardland zuerst), darunter **„Weitere Länder anzeigen (N)“**. Ein Klick zeigt alle übrigen Länder mit Suchfeld (ohne Rücksicht auf Akzente, „oster“ findet „Österreich“; Enter wählt bei genau einem Treffer). Mit Nova Versandkosten nur die dort freigeschalteten Länder (plus Heimatland)
 - Ein gewähltes Land, das nicht unter den Empfehlungen ist, steht trotzdem oben
